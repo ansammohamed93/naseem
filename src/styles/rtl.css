@@ -1,0 +1,14 @@
+[dir='rtl'] body { font-family: 'IBM Plex Sans Arabic', var(--font-body); }
+[dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3, [dir='rtl'] strong { font-family: 'Amiri', serif; }
+/* Letter-spacing breaks Arabic joining. */
+[dir='rtl'] * { letter-spacing: normal !important; }
+[dir='rtl'] .timeline__line::after { transform-origin: right; background: linear-gradient(270deg, transparent, var(--gold-hi)); }
+[dir='rtl'] .scroll-progress { transform-origin: right; }
+@media (max-width: 640px) {
+  [dir='rtl'] .timeline__line::after { transform-origin: top; background: linear-gradient(transparent, var(--gold-hi)); }
+}
+/* Arabic reads from the right, so the hero composition mirrors. */
+[dir='rtl'] .hero__bottle { right: auto; left: 16%; rotate: -9deg; }
+[dir='rtl'] .hero__nozzle { left: 59%; }
+[dir='rtl'] .hero__smoke { scale: -1 1; }
+@media (max-width: 760px) { [dir='rtl'] .hero__bottle { left: 8%; } }

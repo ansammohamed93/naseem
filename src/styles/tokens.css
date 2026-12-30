@@ -1,0 +1,56 @@
+/* Colors: edit here. Theme (dark/light) × palette (neutral/men/women). */
+:root {
+  --font-display: 'Playfair Display', 'Amiri', Georgia, serif;
+  --font-body: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bg: #100d0b;
+  --surface: #1a1612;
+  --surface-2: #27211a;
+  --ink: #f4ecdd;
+  --muted: #b5aa98;
+  --gold: #c9a86a;
+  --gold-hi: #ecd9a8;
+  --line: rgba(201, 168, 106, 0.38);
+  --on-gold: #1b140a;
+  --aura: #c49a5a;
+}
+[data-theme='light'] {
+  --bg: #f6f0e4;
+  --surface: #fffaf1;
+  --surface-2: #ece2cf;
+  --ink: #241f1a;
+  --muted: #62584a;
+  --gold: #856025;
+  --gold-hi: #a67d3a;
+  --line: rgba(133, 96, 37, 0.34);
+  --on-gold: #fffaf1;
+  --aura: #c99c52;
+}
+
+/* رجالي: smoked slate, steel-gold, oud-amber */
+[data-gender='men'] {
+  --bg: #0d0f11; --surface: #171b1f; --surface-2: #232a30; --ink: #eef0f1; --muted: #a7b0b6;
+  --gold: #bfae8a; --gold-hi: #e3d6b6; --line: rgba(191, 174, 138, 0.36); --aura: #a96b2d;
+}
+[data-theme='light'][data-gender='men'], [data-theme='light'] [data-gender='men'] {
+  --bg: #e9e4dd; --surface: #f6f3ee; --surface-2: #d8d0c4; --ink: #22201d; --muted: #57514a;
+  --gold: #7c4a22; --gold-hi: #9a6233; --line: rgba(124, 74, 34, 0.34); --aura: #a0673a;
+}
+
+/* حريمي: velvet plum, rose-gold, iris mist */
+[data-gender='women'] {
+  --bg: #160d16; --surface: #221422; --surface-2: #331f32; --ink: #f9ecee; --muted: #c4a9bb;
+  --gold: #dea590; --gold-hi: #f4cbb9; --line: rgba(222, 165, 144, 0.38); --aura: #9b6bb0;
+}
+[data-theme='light'][data-gender='women'], [data-theme='light'] [data-gender='women'] {
+  --bg: #fbeeee; --surface: #fff9f7; --surface-2: #f3dcdc; --ink: #2d1f25; --muted: #705760;
+  --gold: #9c5265; --gold-hi: #b7687b; --line: rgba(156, 82, 101, 0.3); --aura: #e39aae;
+}
+
+/* Per-scent aura */
+[data-aura='noir'] { --aura: #a98a52; }
+[data-aura='rose'] { --aura: #d9788a; }
+[data-aura='amber'] { --aura: #e2912a; }
+[data-aura='musk'] { --aura: #a9a6c8; }
