@@ -3,8 +3,8 @@ const base = './images/naseem/';
 const house = (k: string) => `${base}house-${k}.webp`;
 
 export const media = {
-  heroVideo: './video/hero.mp4',
-  heroPoster: './video/hero.jpg',
+  heroVideo: './video/naseem-spray.mp4',
+  heroPoster: './video/naseem-spray.jpg',
   smoke: base + 'smoke.webp',
   banner: base + 'banner.webp',
   house: {
