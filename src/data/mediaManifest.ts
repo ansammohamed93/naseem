@@ -1,21 +1,23 @@
-/**
- * The single place where image paths live.
- * To use your own art: copy it into public/images/naseem/ and change the path here.
- */
+/** The single place where image and video paths live. */
 const base = './images/naseem/';
+const house = (k: string) => `${base}house-${k}.webp`;
 
 export const media = {
-  hero: base + 'bottle-spray.webp',
-  heroSmoke: base + 'hero-smoke.webp',
+  heroVideo: './video/hero.mp4',
+  heroPoster: './video/hero.jpg',
   smoke: base + 'smoke.webp',
   banner: base + 'banner.webp',
-  bottles: {
-    noir: base + 'bottle-noir.webp',
-    rose: base + 'bottle-rose.webp',
-    amber: base + 'bottle-amber.webp',
-    musk: base + 'bottle-musk.webp',
+  house: {
+    noir: house('noir'),
+    rose: house('rose'),
+    amber: house('amber'),
+    emerald: house('emerald'),
+    pearl: house('pearl'),
+    teal: house('teal'),
+    crimson: house('crimson'),
+    azure: house('azure'),
+    violet: house('violet'),
   },
-  cedar: base + 'bottle-cedar.webp',
   /** Unbranded bottles for other brands: replace with photos you are licensed to use. */
   plain: {
     noir: base + 'plain-noir.webp',

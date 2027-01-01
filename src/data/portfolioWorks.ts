@@ -1,7 +1,7 @@
 import type { Text } from '../types';
 import { media } from './mediaManifest';
 
-export type WorkTag = 'Design' | 'Front-end' | 'CGI';
+export type WorkTag = 'Design' | 'Web' | 'Visuals';
 
 export interface Work {
   id: string;
@@ -15,9 +15,8 @@ export interface Work {
   link?: string;
 }
 
-/** Placeholder case studies: swap in your own projects. */
 export const works: Work[] = [
-  { id: 'w1', tag: 'Design', image: media.work.campaign, title: { en: 'Amber Hour campaign', ar: 'حملة ساعة العنبر' }, summary: { en: 'Art direction concept', ar: 'تصور إبداعي' }, details: { en: 'Sample entry. Describe the brief, your role, the process and the outcome.', ar: 'مثال. اكتب فكرة المشروع ودورك والخطوات والنتيجة.' } },
-  { id: 'w2', tag: 'Front-end', image: media.work.web, title: { en: 'Naseem storefront', ar: 'متجر نسيم' }, summary: { en: 'React and TypeScript build', ar: 'بناء بـ React و TypeScript' }, details: { en: 'This website: themed design system, API-driven menu and bilingual layout.', ar: 'هذا الموقع: نظام تصميم بأكثر من هوية، وقائمة تعتمد على API، وواجهة بلغتين.' } },
-  { id: 'w3', tag: 'CGI', image: media.work.cgi, title: { en: 'Noir product study', ar: 'دراسة منتج نوار' }, summary: { en: 'CGI-inspired visual', ar: 'صورة بأسلوب CGI' }, details: { en: 'Sample entry. Replace with your renders or a short reel.', ar: 'مثال. استبدله برندراتك أو بفيديو قصير.' } },
+  { id: 'w1', tag: 'Design', image: media.work.campaign, title: { en: 'Amber Hour', ar: 'ساعة العنبر' }, summary: { en: 'Campaign concept', ar: 'فكرة حملة' }, details: { en: 'Three house bottles in one warm, low light.', ar: 'ثلاث زجاجات من الدار في إضاءة دافئة واحدة.' } },
+  { id: 'w2', tag: 'Web', image: media.work.web, title: { en: 'Naseem online store', ar: 'متجر نسيم' }, summary: { en: 'Arabic and English', ar: 'بالعربي والإنجليزي' }, details: { en: 'A home for the house scents, with a perfume library and a place to layer two scents.', ar: 'بيت لعطور الدار، فيه مكتبة عطور ومكان تمزج فيه عطرين.' } },
+  { id: 'w3', tag: 'Visuals', image: media.work.cgi, title: { en: 'Noir', ar: 'نوار' }, summary: { en: 'Product visual', ar: 'صورة المنتج' }, details: { en: 'The black bottle, its mist and gold smoke.', ar: 'الزجاجة السوداء مع الرذاذ والدخان الذهبي.' } },
 ];

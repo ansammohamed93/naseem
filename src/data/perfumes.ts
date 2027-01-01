@@ -2,35 +2,37 @@ import type { Aura, Gender, Perfume } from '../types';
 import { media } from './mediaManifest';
 import apiImages from './apiImages.json';
 
-/** Filled by `npm run images`: perfume id -> photo URL from Fragella. */
-const photos: Record<string, string> = apiImages;
-
 /**
- * Local seed catalog (used when no API is configured).
- * PRICES ARE SAMPLES. Third-party notes are summaries: verify them before selling.
- * Format: prices are [30ml, 50ml, 100ml]; notes are [top, heart, base].
+ * Priced products. PRICES ARE SAMPLES. Third-party notes are summaries: verify before selling.
+ * Format: notes are [top, heart, base]; prices are [30ml, 50ml, 100ml].
  */
-const p = (
-  id: string, brand: string, name: string, gender: Gender, aura: Aura,
-  notes: [string, string, string], prices: [number, number, number],
-): Perfume => {
-  const list = (s: string) => s.split(', ');
-  return {
-    id, brand, name, gender, aura,
-    notes: { top: list(notes[0]), heart: list(notes[1]), base: list(notes[2]) },
-    sizes: [30, 50, 100].map((ml, i) => ({ ml, price: prices[i] })),
-    image: photos[id] ? photos[id] : brand !== 'Naseem' ? media.plain[aura] : id === 'naseem-cedar' ? media.cedar : media.bottles[aura],
-  };
-};
-
+const photos: Record<string, string> = apiImages;
 export const HOUSE = 'Naseem';
 
+const list = (s: string) => s.split(', ');
+const make = (id: string, brand: string, name: string, gender: Gender, aura: Aura, notes: [string, string, string], prices: number[], image: string, tint?: string): Perfume => ({
+  id, brand, name, gender, aura, image, tint,
+  notes: { top: list(notes[0]), heart: list(notes[1]), base: list(notes[2]) },
+  sizes: prices.map((price, i) => ({ ml: [30, 50, 100][i], price })),
+});
+
+/** Your house line. Rename freely: the bottle photo follows the second argument. */
+const house = (name: string, photo: keyof typeof media.house, gender: Gender, aura: Aura, tint: string, notes: [string, string, string], prices: number[]) =>
+  make(`naseem-${name.toLowerCase()}`, HOUSE, name, gender, aura, notes, prices, media.house[photo], tint);
+
+const p = (id: string, brand: string, name: string, gender: Gender, aura: Aura, notes: [string, string, string], prices: number[]) =>
+  make(id, brand, name, gender, aura, notes, prices, photos[id] || media.plain[aura]);
+
 export const seedPerfumes: Perfume[] = [
-  p('naseem-noir', HOUSE, 'Noir', 'unisex', 'noir', ['Black pepper, Bergamot', 'Oud, Incense', 'Leather, Amber'], [120, 180, 290]),
-  p('naseem-rose', HOUSE, 'Rose', 'women', 'rose', ['Bergamot', 'Rose, Saffron', 'Oud, Musk'], [120, 180, 290]),
-  p('naseem-amber', HOUSE, 'Amber', 'unisex', 'amber', ['Cinnamon', 'Amber, Labdanum', 'Sandalwood, Vanilla'], [110, 170, 270]),
-  p('naseem-cedar', HOUSE, 'Cedar', 'men', 'amber', ['Grapefruit, Cardamom', 'Cedar, Geranium', 'Vetiver, Oud'], [110, 165, 260]),
-  p('naseem-musk', HOUSE, 'Musk', 'women', 'musk', ['Pear, Neroli', 'White flowers', 'Musk, Sandalwood'], [95, 145, 230]),
+  house('Noir', 'noir', 'unisex', 'noir', '#c49a5a', ['Black pepper, Bergamot', 'Oud, Incense', 'Leather, Amber'], [120, 180, 290]),
+  house('Rose', 'rose', 'women', 'rose', '#e59aa4', ['Bergamot', 'Rose, Saffron', 'Oud, Musk'], [120, 180, 290]),
+  house('Amber', 'amber', 'unisex', 'amber', '#d98a1f', ['Cinnamon', 'Amber, Labdanum', 'Sandalwood, Vanilla'], [110, 170, 270]),
+  house('Cedar', 'emerald', 'men', 'noir', '#2f9a6b', ['Grapefruit, Cardamom', 'Cedar, Geranium', 'Vetiver, Oud'], [110, 165, 260]),
+  house('Musk', 'pearl', 'women', 'musk', '#d9d0bc', ['Pear, Neroli', 'White flowers', 'Musk, Sandalwood'], [95, 145, 230]),
+  house('Marine', 'teal', 'men', 'musk', '#1f93a8', ['Sea salt, Lemon', 'Sage, Lavender', 'Ambergris, Driftwood'], [105, 160, 250]),
+  house('Saffron', 'crimson', 'unisex', 'amber', '#b3262f', ['Saffron, Plum', 'Rose, Oud', 'Patchouli, Vanilla'], [125, 190, 300]),
+  house('Azure', 'azure', 'men', 'musk', '#2f5fd0', ['Bergamot, Mint', 'Geranium, Nutmeg', 'Cedar, Ambroxan'], [105, 160, 250]),
+  house('Iris', 'violet', 'women', 'rose', '#9a4ac0', ['Violet, Pink pepper', 'Iris, Heliotrope', 'Suede, Tonka'], [115, 175, 280]),
   p('dior-sauvage', 'Dior', 'Sauvage', 'men', 'noir', ['Bergamot, Pepper', 'Lavender, Geranium', 'Ambroxan, Cedar'], [75, 105, 150]),
   p('creed-aventus', 'Creed', 'Aventus', 'men', 'musk', ['Pineapple, Blackcurrant', 'Birch, Patchouli', 'Musk, Oakmoss'], [210, 295, 445]),
   p('tf-oud-wood', 'Tom Ford', 'Oud Wood', 'unisex', 'noir', ['Rosewood, Cardamom', 'Oud, Sandalwood', 'Tonka, Amber'], [200, 285, 420]),

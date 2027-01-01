@@ -1,8 +1,8 @@
 import type { Text } from '../types';
 
-/** Replace the [bracketed] parts with your real policies before launch. */
 export const faq: { q: Text; a: Text }[] = [
-  { q: { en: 'How long does a Naseem scent last?', ar: 'كم يدوم عطر نسيم؟' }, a: { en: '[Add your tested wear time.] Longevity also varies with skin, weather and application.', ar: '[أضف مدة الثبات المجرّبة.] ويختلف الثبات حسب البشرة والطقس وطريقة الرش.' } },
-  { q: { en: 'Are the international brands authentic?', ar: 'هل العطور العالمية أصلية؟' }, a: { en: '[State your supplier and authenticity guarantee.]', ar: '[اذكر المورّد وضمان الأصالة.]' } },
-  { q: { en: 'What is your delivery and return policy?', ar: 'ما سياسة التوصيل والاسترجاع؟' }, a: { en: '[Delivery areas, timing, fees and return window.]', ar: '[مناطق التوصيل والمدة والرسوم ومهلة الاسترجاع.]' } },
+  { q: { en: 'How do I order?', ar: 'إزاي أطلب؟' }, a: { en: 'Add your perfumes to the cart and press checkout: your order opens as a WhatsApp chat.', ar: 'ضيف العطور للسلة واضغط إتمام الطلب، وطلبك هيتفتح في شات واتساب.' } },
+  { q: { en: 'How long will a scent last on me?', ar: 'العطر بيثبت قد إيه؟' }, a: { en: 'It varies with skin, weather and how you apply it. Pulse points and moisturised skin help it stay.', ar: 'بيختلف حسب البشرة والجو وطريقة الرش. الرش على أماكن النبض وعلى بشرة مرطبة بيساعده يثبت.' } },
+  { q: { en: 'Which scent suits me?', ar: 'أنهي عطر يناسبني؟' }, a: { en: 'Take the short scent quiz, or mix two house scents in the Layering Lab.', ar: 'جرّب اختبار العطور القصير، أو امزج عطرين في مختبر المزج.' } },
+  { q: { en: 'What about delivery and returns?', ar: 'إيه نظام التوصيل والاسترجاع؟' }, a: { en: 'Message us on WhatsApp for delivery areas, fees and return terms before you order.', ar: 'كلّمنا على واتساب قبل الطلب لمعرفة أماكن التوصيل ومصاريفه وشروط الاسترجاع.' } },
 ];
