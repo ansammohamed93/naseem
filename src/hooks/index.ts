@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { getCatalog, type Catalog } from '../services/perfumeApi';
+import { localCatalog, subscribeCatalog, type Catalog } from '../services/perfumeApi';
 
 export function usePerfumes() {
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
-  useEffect(() => {
-    let alive = true;
-    void getCatalog().then((c) => alive && setCatalog(c));
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return { items: catalog?.items ?? [], source: catalog?.source, loading: catalog === null };
+  const [catalog, setCatalog] = useState<Catalog>(localCatalog);
+  useEffect(() => subscribeCatalog(setCatalog), []);
+  return { items: catalog.items, source: catalog.source, loading: false };
 }
 
 export function useInView<T extends Element>(threshold = 0.2) {
