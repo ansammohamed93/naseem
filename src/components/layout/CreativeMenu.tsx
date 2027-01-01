@@ -1,3 +1,4 @@
+import { goTo } from '../../hooks/scroll';
 import { useState } from 'react';
 import { siteConfig } from '../../config/site.config';
 import { useLang } from '../../context/LanguageContext';
@@ -64,7 +65,7 @@ export function CreativeMenu({ open, onClose }: { open: boolean; onClose: () => 
             brands.map((b, i) => {
               const first = items.find((p) => p.brand === b)!;
               return (
-                <li key={b} style={{ animationDelay: `${i * 35}ms` }}>
+                <li key={b} style={{ animationDelay: `${Math.min(i, 12) * 35}ms` }}>
                   <button type="button" onClick={() => setBrand(b)} onPointerEnter={() => setHover(first)} onFocus={() => setHover(first)}>
                     <span>{b}</span>
                     <small>{items.filter((p) => p.brand === b).length}</small>
@@ -77,8 +78,8 @@ export function CreativeMenu({ open, onClose }: { open: boolean; onClose: () => 
               <button type="button" onClick={() => setBrand(null)}>← {t(c.brands)}</button>
             </li>
           )}
-          {rows.map((p, i) => (
-            <li key={p.id} style={{ animationDelay: `${i * 35}ms` }}>
+          {rows.slice(0, 40).map((p, i) => (
+            <li key={p.id} style={{ animationDelay: `${Math.min(i, 12) * 35}ms` }}>
               <button type="button" onClick={() => pick(p)} onPointerEnter={() => setHover(p)} onFocus={() => setHover(p)}>
                 <img className="menu__thumb" src={p.image} alt="" loading="lazy" onError={imageFallback(p.aura)} />
                 <span>{p.name}</span>
@@ -86,6 +87,11 @@ export function CreativeMenu({ open, onClose }: { open: boolean; onClose: () => 
               </button>
             </li>
           ))}
+          {rows.length > 40 && (
+            <li>
+              <button type="button" onClick={() => { onClose(); setTimeout(() => goTo('shop'), 60); }}>{t(c.shopAll)} ({rows.length}) →</button>
+            </li>
+          )}
         </ul>
         {preview && (
           <button type="button" className="menu__preview card" data-aura={preview.aura} onClick={() => pick(preview)}>
@@ -97,7 +103,7 @@ export function CreativeMenu({ open, onClose }: { open: boolean; onClose: () => 
           </button>
         )}
       </div>
-      {import.meta.env.DEV && source === 'seed' && <p className="dev-flag">● {t(c.devSeed)}</p>}
+      {import.meta.env.DEV && source === 'local' && <p className="dev-flag">● {t(c.devSeed)}</p>}
     </Dialog>
   );
 }

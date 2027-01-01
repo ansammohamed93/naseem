@@ -13,8 +13,7 @@ export function Footer() {
       </div>
       <nav className="footer__links">
         {nav.map((l) => <a key={l.href} href={l.href}>{t(l.label)}</a>)}
-        {links.socials.map((s) => <a key={s.label} href={s.href}>{s.label}</a>)}
-        <a href={`mailto:${links.email}`}>{links.email}</a>
+        {links.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
       </nav>
       <small>{t(copy.trademark)}</small>
       <small>© {new Date().getFullYear()} {brand.en}</small>
