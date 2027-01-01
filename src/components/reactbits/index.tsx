@@ -111,6 +111,11 @@ export function Plume({ className = '' }: { className?: string }) {
   return <div className={`plume ${className}`} style={{ maskImage: mask, WebkitMaskImage: mask }} aria-hidden="true" />;
 }
 
+/** Slow volumetric beams from above (CSS only). */
+export function LightRays() {
+  return <div className="rays" aria-hidden="true" />;
+}
+
 export function Sparkles() {
   return (
     <div className="sparkles" aria-hidden="true">
