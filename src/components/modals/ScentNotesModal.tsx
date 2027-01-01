@@ -10,7 +10,7 @@ import { Dialog } from './Dialog';
 export function ScentNotesModal() {
   const { scent, openScent, closeScent } = useModal();
   const { add } = useCart();
-  const { t, money } = useLang();
+  const { t, money, lang } = useLang();
   const [ml, setMl] = useState(50);
   const [added, setAdded] = useState(false);
   const c = siteConfig.copy;
@@ -23,12 +23,12 @@ export function ScentNotesModal() {
 
   return (
     <Dialog open={!!scent} onClose={closeScent} label={item ? `${item.brand} ${item.name}` : ''} className="scent">
-      {scent && item && size && (
-        <div className="scent__grid" data-aura={item.aura}>
+      {scent && item && (
+        <div className="scent__grid" data-aura={item.aura} style={item.tint ? ({ '--aura': item.tint } as object) : undefined}>
           <div className="scent__stage">
             {/* Stacked layers: only the active one is opaque, so bottle and smoke crossfade. */}
             {scent.group.map((g) => (
-              <div key={g.id} className={`scent__layer ${g.id === item.id ? 'is-active' : ''}`} data-aura={g.aura} aria-hidden={g.id !== item.id}>
+              <div key={g.id} className={`scent__layer ${g.id === item.id ? 'is-active' : ''}`} data-aura={g.aura} style={g.tint ? ({ '--aura': g.tint } as object) : undefined} aria-hidden={g.id !== item.id}>
                 <div className="aura" />
                 <Plume />
                 {g.id === item.id && <Smoke density={18} />}
@@ -50,6 +50,8 @@ export function ScentNotesModal() {
                 </div>
               ))}
             </div>
+            {size ? (
+              <>
             <div className="sizes" role="group" aria-label="Size">
               {item.sizes.map((s) => (
                 <button type="button" key={s.ml} className="chip" aria-pressed={s.ml === size.ml} onClick={() => setMl(s.ml)}>
@@ -68,6 +70,17 @@ export function ScentNotesModal() {
             >
               {t(added ? c.added : c.addToCart)}
             </PillButton>
+              </>
+            ) : (
+              <>
+                <p className="price">{t(c.onRequest)}</p>
+                {siteConfig.whatsappNumber ? (
+                  <a className="pill pill--wide" target="_blank" rel="noreferrer" href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(`${c.ask[lang]}: ${item.brand} ${item.name}`)}`}>{t(c.ask)}</a>
+                ) : (
+                  <a className="pill pill--wide" href={`mailto:${siteConfig.links.email}?subject=${encodeURIComponent(`${item.brand} ${item.name}`)}`}>{t(c.ask)}</a>
+                )}
+              </>
+            )}
           </div>
           {scent.group.length > 1 && (
             <div className="scent__switch">
