@@ -24,4 +24,6 @@ export interface Perfume {
   notes: Notes;
   sizes: Size[];
   image: string;
+  /** Overrides the aura colour (house bottles). */
+  tint?: string;
 }

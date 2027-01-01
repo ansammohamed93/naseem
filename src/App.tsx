@@ -14,6 +14,8 @@ import { HeroSection } from './components/sections/HeroSection';
 import { LegacyMetricsSection } from './components/sections/LegacyMetricsSection';
 import { MensCollectionSection } from './components/sections/MensCollectionSection';
 import { NotesMarqueeSection } from './components/sections/NotesMarqueeSection';
+import { LayeringLabSection } from './components/sections/LayeringLabSection';
+import { ShopSection } from './components/sections/ShopSection';
 import { ScentQuizSection } from './components/sections/ScentQuizSection';
 import { SignatureCollectionSection } from './components/sections/SignatureCollectionSection';
 import { TestimonialsSection } from './components/sections/TestimonialsSection';
@@ -32,9 +34,11 @@ export default function App() {
         {on.hero && <HeroSection />}
         {on.marquee && <NotesMarqueeSection />}
         {on.signature && <SignatureCollectionSection />}
+        {on.shop && <ShopSection />}
         {on.men && <MensCollectionSection />}
         {on.women && <WomensCollectionSection />}
         {on.quiz && <ScentQuizSection />}
+        {on.lab && <LayeringLabSection />}
         {on.craft && <CraftTimelineSection />}
         {on.metrics && <LegacyMetricsSection />}
         {on.gifts && <GiftSetsSection />}
