@@ -60,7 +60,7 @@ async function fetchLive(onPage: (all: Perfume[]) => void): Promise<void> {
   let live: Perfume[] = [];
   let cursor = '';
   for (let page = 0; page < 40 && live.length < MAX_LIVE; page++) {
-    const res = await fetch(`${API}/perfumes?format=detailed&limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, { signal: AbortSignal.timeout(8000) });
+    const res = await fetch(`${API}/perfumes?format=detailed&limit=20${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) break;
     const body = (await res.json()) as any;
     const rows: unknown[] = Array.isArray(body) ? body : (body.data ?? body.perfumes ?? body.items ?? body.results ?? []);
