@@ -12,7 +12,7 @@ import { SectionHeading } from './SectionHeading';
 /** The first question (vibe) weighs most; "who for" rules out the wrong gender. */
 function recommend(items: Perfume[], answers: QuizOption[]): Perfume | undefined {
   const gender = answers.find((a) => a.gender)?.gender;
-  const pool = items.filter((p) => !gender || gender === 'unisex' ? true : p.gender === gender || p.gender === 'unisex');
+  const pool = items.filter((p) => p.sizes.length > 0).filter((p) => !gender || gender === 'unisex' ? true : p.gender === gender || p.gender === 'unisex');
   const score = (p: Perfume) =>
     answers.reduce((s, a, i) => s + (a.aura === p.aura ? (i === 0 ? 3 : 1) : 0), 0) +
     (gender && p.gender === gender ? 1.5 : 0) +

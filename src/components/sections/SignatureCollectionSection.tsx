@@ -21,7 +21,7 @@ export function SignatureCollectionSection() {
         {picks.map((p, i) => (
           <Reveal key={p.id} delay={i * 120}>
             <SpotlightCard className="signature__card">
-              <button type="button" onClick={() => openScent(p, picks)} data-aura={p.aura}>
+              <button type="button" onClick={() => openScent(p, picks)} data-aura={p.aura} style={p.tint ? ({ '--aura': p.tint } as object) : undefined}>
                 <div className="aura" />
                 <img src={p.image} alt="" />
                 <small>{p.brand}</small>

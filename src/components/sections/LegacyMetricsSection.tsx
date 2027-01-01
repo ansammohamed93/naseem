@@ -22,7 +22,6 @@ export function LegacyMetricsSection() {
       <div className="metrics" ref={ref}>
         {siteConfig.metrics.map((m) => <Metric key={m.label.en} {...m} label={t(m.label)} run={inView} />)}
       </div>
-      <p className="fineprint">{t(siteConfig.copy.sampleFigures)}</p>
     </section>
   );
 }

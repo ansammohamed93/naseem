@@ -1,24 +1,31 @@
+import { useEffect, useRef } from 'react';
 import { siteConfig } from '../../config/site.config';
 import { useLang } from '../../context/LanguageContext';
 import { media } from '../../data/mediaManifest';
+import { goTo } from '../../hooks/scroll';
 import { PillButton } from '../reactbits';
-import { SprayBottle } from '../reactbits/SprayBottle';
 
+/** The film speaks for itself: no headline over it, only two ways in. */
 export function HeroSection() {
-  const { t, lang } = useLang();
-  const { copy } = siteConfig;
+  const { t } = useLang();
+  const { brand, copy } = siteConfig;
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    v.muted = true; // required for autoplay
+    v.play().catch(() => {});
+  }, []);
+
   return (
     <section className="hero" id="top">
-      <img className="hero__smoke" src={media.heroSmoke} alt="" />
-      <div className="hero__text">
-        <h1>
-          {copy.heroLines.map((line, i) => (
-            <span key={i} style={{ animationDelay: `${i * 140}ms` }}>{t(line)}</span>
-          ))}
-        </h1>
-        <PillButton onClick={() => document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })}>{t(copy.heroCta)}</PillButton>
+      <h1 className="sr-only">{brand.ar} {brand.en}</h1>
+      <video ref={video} src={media.heroVideo} poster={media.heroPoster} muted loop playsInline preload="auto" aria-hidden="true" />
+      <div className="hero__actions">
+        <PillButton onClick={() => goTo('collection')}>{t(copy.heroCta)}</PillButton>
+        <PillButton ghost onClick={() => goTo('shop')}>{t(copy.shopAll)}</PillButton>
       </div>
-      <SprayBottle src={media.hero} label={t(copy.spray)} mirrored={lang === 'ar'} />
     </section>
   );
 }

@@ -16,11 +16,7 @@ export function FaqNewsletterSection() {
     e.preventDefault();
     const url = import.meta.env.VITE_NEWSLETTER_URL;
     if (!url) {
-      try {
-        localStorage.setItem('naseem.newsletter', email);
-      } catch {
-        /* ignore */
-      }
+      window.open(`mailto:${siteConfig.links.email}?subject=${encodeURIComponent('Naseem newsletter')}&body=${encodeURIComponent(`Please subscribe ${email}`)}`, '_blank');
       setState('demo');
       return;
     }
@@ -32,7 +28,6 @@ export function FaqNewsletterSection() {
       setState('failed');
     }
   };
-  const subscribed = state === 'done' || state === 'demo';
 
   return (
     <>
@@ -58,7 +53,7 @@ export function FaqNewsletterSection() {
         <p>{t(c.joinSub)}</p>
         <form onSubmit={submit}>
           <input type="email" required value={email} onChange={(e) => { setEmail(e.target.value); setState('idle'); }} placeholder={t(c.email)} aria-label={t(c.email)} />
-          <button type="submit" className="btn-gold" disabled={state === 'sending'}>{t(subscribed ? c.subscribed : c.subscribe)}</button>
+          <button type="submit" className="btn-gold" disabled={state === 'sending'}>{t(state === 'done' ? c.subscribed : c.subscribe)}</button>
         </form>
         <p role="status" className="fineprint">{state === 'demo' ? t(c.demoSaved) : state === 'failed' ? t(c.failed) : ''}</p>
       </section>

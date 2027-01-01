@@ -14,7 +14,8 @@ export function GenderCollection({ gender }: { gender: 'men' | 'women' }) {
   const { openScent } = useModal();
   const [brand, setBrand] = useState<string | null>(null);
   const c = siteConfig.copy;
-  const mine = items.filter((p) => p.gender === gender);
+  // Only priced products here; the full range lives in the library above.
+  const mine = items.filter((p) => p.gender === gender && p.sizes.length > 0);
   const brands = [...new Set(mine.map((p) => p.brand))];
   const shown = brand ? mine.filter((p) => p.brand === brand) : mine;
   return (
@@ -31,7 +32,7 @@ export function GenderCollection({ gender }: { gender: 'men' | 'women' }) {
         {shown.map((p, i) => (
           <Reveal key={p.id} delay={(i % 4) * 90}>
             <SpotlightCard className="product">
-              <div className="product__image" data-aura={p.aura}>
+              <div className="product__image" data-aura={p.aura} style={p.tint ? ({ '--aura': p.tint } as object) : undefined}>
                 <div className="aura" />
                 <img src={p.image} alt={`${p.brand} ${p.name}`} loading="lazy" onError={imageFallback(p.aura)} />
               </div>
